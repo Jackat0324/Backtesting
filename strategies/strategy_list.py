@@ -277,6 +277,8 @@ WEEKLY_STRATEGIES_KBAR = [
     'A+1,2-1,2-1_小小小大_20>10>5>收>開>60',
 ]
 
+DAILY_STRATEGIES_KBAR = list(WEEKLY_STRATEGIES_KBAR)
+
 # --- Strategy Factory / Registry ---
 
 STRATEGY_MAP = {
@@ -571,11 +573,12 @@ STRATEGY_MAP = {
     'B4toB4to2-3_chg_小_小_大_小': MultiSequenceChangeStrategy(['B4', 'B4', '2-3'], ['小', '小', '大', '小']),
 }
 
-# 自動註冊 WEEKLY_STRATEGIES_KBAR 中的策略
-for _kbar_strat_name in WEEKLY_STRATEGIES_KBAR:
-    _parsed = parse_weekly_kbar_strategy(_kbar_strat_name)
-    if _parsed is not None:
-        STRATEGY_MAP[_kbar_strat_name] = _parsed
+# 自動註冊 WEEKLY_STRATEGIES_KBAR 與 DAILY_STRATEGIES_KBAR 中的策略
+for _kbar_strat_name in WEEKLY_STRATEGIES_KBAR + DAILY_STRATEGIES_KBAR:
+    if _kbar_strat_name not in STRATEGY_MAP:
+        _parsed = parse_weekly_kbar_strategy(_kbar_strat_name)
+        if _parsed is not None:
+            STRATEGY_MAP[_kbar_strat_name] = _parsed
 
 def get_strategy(name: str) -> BaseStrategy:
     strat = STRATEGY_MAP.get(name)
